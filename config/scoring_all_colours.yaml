@@ -1,0 +1,48 @@
+hard_filters:
+  exclude_exterior_color_clusters: []
+  require_model_contains: ["330E"]
+  exclude_model_contains: ["XDRIVE", "320E", "320I"]
+  require_features:
+    - bmw_premium_selection
+deletion_codes: ["S032X", "S048Z"]
+exclude_deleted_names: true
+feature_rules:
+  camera_360:
+    any_of:
+      - codes: ["S05DN"]
+  rear_camera:
+    any_of:
+      - codes: ["S05DM"]
+  wireless_carplay_androidauto:
+    any_of:
+      - codes: ["S06NW"]
+      - codes: ["S06NS"]
+  head_up_display:
+    any_of:
+      - codes: ["S0610"]
+  bmw_premium_selection:
+    any_of:
+      - codes: ["S8995"]
+      - field:
+          path: "vehicleLifeCycle.usedCarProgram"
+          equals: "BMW Premium Selection"
+  battery_warranty:
+    any_of:
+      - codes: ["SSON2"]
+        name_contains: "Hochvoltspeicher"
+derived_features:
+  has_wireless_or_hud_camera_360:
+    any_of:
+      - columns: ["has_wireless_carplay_androidauto"]
+      - columns: ["has_head_up_display", "has_camera_360"]
+weights:
+  mileage_km: {direction: "lower", baseline: 50000, points_per: 1000, points: -1.0}
+  registration_year: {direction: "higher", baseline: 2022, points_per: 1, points: 2.0}
+  price_eur: {direction: "lower", baseline: 30000, points_per: 1000, points: -1.0}
+  battery_warranty: {present_points: 10, absent_points: 0}
+  has_camera_360: {present_points: 12, absent_points: 0}
+  has_rear_camera: {present_points: 5, absent_points: 0}
+  has_wireless_or_hud_camera_360: {present_points: 12, absent_points: 0}
+  has_head_up_display: {present_points: 10, absent_points: 0}
+  previous_owners: {direction: "lower", baseline: 1, points_per: 1, points: -2.0}
+  has_damage: {true_points: -20, false_points: 0}

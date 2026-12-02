@@ -1,0 +1,43 @@
+source_url: "https://www.bmw.de/de-de/sl/gebrauchtwagen/results?filters=%257B%2522MARKETING_MODEL_RANGE%2522%253A%255B%25223_G21%2522%255D%252C%2522ENGINE_TYPE%2522%253A%255B%2522PHEV%2522%255D%252C%2522PRICE%2522%253A%255Bnull%252C33000%255D%252C%2522IS_INSTALLMENT%2522%253Afalse%252C%2522TRANSMISSION%2522%253A%255B%2522AUTOMATIC%2522%255D%252C%2522USED_CAR_MILEAGE%2522%253A%255B0%252C100000%255D%252C%2522USED_CARS_PROGRAM%2522%253A%255B%2522BPS%2522%255D%257D"
+api:
+  data_service_base_url: "https://stolo-data-service.prod.stolo.eu-central-1.aws.bmw.cloud"
+  vehicle_selection_base_url: "https://vehicle-selection.prod.stolo.eu-central-1.aws.bmw.cloud"
+  detail_page_base_url: "https://www.bmw.de/de-de/sl/gebrauchtwagen/details"
+  api_key_env: "BMW_API_KEY"
+  search_path: "/vehiclesearch/search/de-de/gebrauchtwagen"
+  detail_path_template: "/exact/v1/exactVehicles/{country}/vin17/{vin17}"
+  locale: "de-de"
+  language: "de_DE"
+  country: "DE"
+  category: "BM"
+  client_id: "66_STOCK_DLO"
+  hash: "ebc5c8dae7a8c2f9d402fa33d3fddf7a3d67e4650565038a581c0fe84d70c0d5"
+  instance_name: "gebrauchtwagen"
+  consumer: "stockLocator_DE"
+  max_results: 12
+  request_timeout_seconds: 30
+  throttle_seconds: 0.5
+  max_retries: 3
+filters:
+  marketing_model_range: ["3_G21"]
+  engine_type: ["PHEV"]
+  price_max_eur: 33000
+  is_installment: false
+  transmission: ["AUTOMATIC"]
+  mileage_min_km: 0
+  mileage_max_km: 100000
+  used_cars_program: ["BPS"]
+  usage_state_online: ["USED", "DEALER_YOUNG_USED", "DEMO"]
+comparison:
+  as24_config_file: "autoscout24.yaml"
+  as24_scoring_file: "scoring_autoscout24.yaml"
+  bmw_scoring_file: "scoring_all_colours.yaml"
+  as24_csv_file: "ranked_autoscout24.csv"
+  combined_csv_file: "ranked_combined.csv"
+outputs:
+  - name: "preferred_colours"
+    scoring_file: "scoring.yaml"
+    csv_file: "ranked.csv"
+  - name: "all_colours"
+    scoring_file: "scoring_all_colours.yaml"
+    csv_file: "ranked_all_colours.csv"

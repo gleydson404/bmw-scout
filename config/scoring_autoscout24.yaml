@@ -1,0 +1,26 @@
+hard_filters:
+  exclude_exterior_color_clusters: []
+  require_model_contains: ["330E"]
+  exclude_model_contains: ["XDRIVE", "320"]
+  require_features: []
+  max_price_eur: 33000
+  require_seller_type: "Dealer"
+deletion_codes: []
+exclude_deleted_names: false
+feature_rules: {}
+derived_features:
+  has_wireless_or_hud_camera_360:
+    any_of:
+      - columns: ["has_wireless_carplay_androidauto"]
+      - columns: ["has_head_up_display", "has_camera_360"]
+weights:
+  mileage_km: {direction: "lower", baseline: 50000, points_per: 1000, points: -1.0}
+  registration_year: {direction: "higher", baseline: 2022, points_per: 1, points: 2.0}
+  price_eur: {direction: "lower", baseline: 30000, points_per: 1000, points: -1.0}
+  battery_warranty: {present_points: 10, absent_points: 0}
+  has_camera_360: {present_points: 12, absent_points: 0}
+  has_rear_camera: {present_points: 5, absent_points: 0}
+  has_wireless_or_hud_camera_360: {present_points: 12, absent_points: 0}
+  has_head_up_display: {present_points: 10, absent_points: 0}
+  previous_owners: {direction: "lower", baseline: 1, points_per: 1, points: -2.0}
+  has_damage: {true_points: -20, false_points: 0}

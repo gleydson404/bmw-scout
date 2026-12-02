@@ -1,0 +1,21 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$project_dir"
+
+if security find-generic-password -s bmw-scout -a "$USER" >/dev/null 2>&1; then
+  bmw_api_key="$(security find-generic-password -s bmw-scout -a "$USER" -w)"
+elif [ -n "${BMW_API_KEY:-}" ]; then
+  bmw_api_key="$BMW_API_KEY"
+else
+  echo "error: no BMW API key found in Keychain or BMW_API_KEY" >&2
+  exit 2
+fi
+
+exec podman run --rm \
+  -e BMW_API_KEY="$bmw_api_key" \
+  -v "$PWD/config:/app/config:ro" \
+  -v "$PWD/data:/app/data" \
+  -v "$PWD/out:/app/out" \
+  bmw-scout "$@"

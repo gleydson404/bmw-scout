@@ -1,0 +1,27 @@
+source: "autoscout24"
+base_url: "https://www.autoscout24.de"
+search_url: "https://www.autoscout24.de/lst/bmw/3er/mt_330e"
+search_params:
+  price: ":33000"
+  atype: "C"
+  damaged_listing: "exclude"
+  sort: "standard"
+  desc: "0"
+max_price_eur: 33000
+page_param: "page"
+first_page: 1
+max_pages: 30
+detail_base_url: "https://www.autoscout24.de"
+request_timeout_seconds: 30
+throttle_seconds: 0.5
+max_retries: 3
+user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+accept_language: "de-DE,de;q=0.9"
+required_seller_type: "Dealer"
+feature_labels:
+  has_camera_360: ["360° Kamera"]
+  has_rear_camera: ["Einparkhilfe Rückfahrkamera"]
+  has_wireless_carplay_androidauto:
+    - "Induktionsladen für Smartphones"
+  has_head_up_display: ["Head-up display"]
+  battery_warranty: ["Garantie Hochvoltspeicher", "Batteriegarantie", "Hochvoltspeicher"]

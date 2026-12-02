@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+data/raw_snapshot_*.json
+data/as24_snapshot_*.json
+out/*.csv
+*.log
+/out/
